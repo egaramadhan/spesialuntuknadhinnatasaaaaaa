@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special For Nadhinnatasaaa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif Elegan) & Plus Jakarta Sans (Sans-serif Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: {
+                            50: '#fdf7f6',
+                            100: '#faece9',
+                            200: '#f5d8d2',
+                            300: '#ecbab0',
+                            400: '#df9486',
+                            500: '#cf7160',
+                        },
+                        cream: {
+                            50: '#fffdfa',
+                            100: '#fbf6ee',
+                            200: '#f4eadd',
+                        },
+                        rosegold: {
+                            DEFAULT: '#b76e79',
+                            light: '#d49a9f',
+                            dark: '#8e4d57',
+                        },
+                        charcoal: {
+                            soft: '#4a3f41',
+                            muted: '#7a6c6e',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar Lembut */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fbf6ee;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ecbab0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d49a9f;
+        }
+
+        /* Animasi Floating Hearts & Sparkles di Hero */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-item {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Polaroid */
+        .polaroid-card {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(0deg) !important;
+            box-shadow: 0 20px 35px -10px rgba(183, 110, 121, 0.2);
+            z-index: 10;
+        }
+
+        /* Efek Sobekan Tiket/Voucher */
+        .ticket-cutout {
+            position: relative;
+        }
+        .ticket-cutout::before,
+        .ticket-cutout::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: #fbf6ee;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+        .ticket-cutout::before {
+            left: -12px;
+            box-shadow: inset -2px 0 3px rgba(183, 110, 121, 0.08);
+        }
+        .ticket-cutout::after {
+            right: -12px;
+            box-shadow: inset 2px 0 3px rgba(183, 110, 121, 0.08);
+        }
+
+        /* Transisi Modal Lightbox */
+        #lightbox-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #lightbox-content {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-charcoal-soft font-sans antialiased selection:bg-blush-200 selection:text-charcoal-soft overflow-x-hidden">
+
+    <!-- 1. HERO / UCAPAN SELAMAT ULANG TAHUN (Layar Penuh Tanpa Header/Navbar) -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-blush-100 via-cream-100 to-cream-50 px-4 py-16">
+        <!-- Container Elemen Melayang (Floating Hearts & Sparkles) -->
+        <div id="floating-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <!-- Dekorasi Cahaya Lembut -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blush-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-rosegold-light/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 border border-blush-200 text-rosegold-dark text-xs sm:text-sm font-medium tracking-wider uppercase mb-6 shadow-sm">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Spesial Untukmu</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium text-charcoal-soft leading-tight mb-6">
+                Happy Birthday <br>
+                <span class="italic text-rosegold">Deasella Nadhin Vicha Astria Natasa</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-charcoal-muted max-w-xl mx-auto leading-relaxed mb-10 font-light">
+                Haii Nadhinnn, ini adalah ucapan yang bisa ku berikan kepada mu. Klik tombol dibawah untuk melanjutkan membaca.
+            </p>
+
+            <a href="#ungkapan" class="group inline-flex items-center gap-2.5 bg-gradient-to-r from-rosegold to-blush-400 text-white px-8 py-4 rounded-full font-medium text-sm sm:text-base shadow-lg shadow-rosegold/25 hover:shadow-xl hover:shadow-rosegold/35 hover:-translate-y-0.5 transition-all duration-300">
+                <span>Klik Untuk Melanjutkan</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. KATA-KATA UNGKAPAN (SURAT CINTA) -->
+    <section id="ungkapan" class="py-20 sm:py-28 px-4 sm:px-6 bg-cream-50 relative">
+        <div class="max-w-3xl mx-auto reveal">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold tracking-widest uppercase text-rosegold">Dari Hati</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal-soft mt-2">Untuk Nadhinnatasaa</h2>
+                <div class="w-16 h-0.5 bg-blush-300 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Kartu Surat -->
+            <div class="bg-white rounded-3xl p-8 sm:p-12 md:p-14 shadow-xl shadow-blush-200/40 border border-blush-100 relative">
+                <!-- Ikon Hiasan Sudut -->
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-blush-100 border border-blush-200 rounded-full flex items-center justify-center text-rosegold shadow-sm">
+                    <i data-lucide="mail-heart" class="w-5 h-5"></i>
+                </div>
+
+                <div class="space-y-6 text-charcoal-soft/90 leading-relaxed sm:leading-loose text-base sm:text-lg font-light">
+                    <p class="font-serif italic text-xl sm:text-2xl text-rosegold-dark">
+                        Hai Nadhinn,
+                    </p>
+                    <p>
+                        Di usia yang baru ini, aku cuma ingin mengingatkan hal sederhana yang mungkin kadang lupa kuucapkan: <strong class="font-medium text-charcoal-soft">kamu itu sangat berharga</strong>. Bukan hanya karena senyummu yang selalu berhasil meredakan hariku yang melelahkan, tapi juga karena hatimu yang tulus dan caramu memperlakukan orang-orang di sekitarmu dengan begitu lembut.
+                    </p>
+                    <p>
+                        Terima kasih sudah bertahan sejauh ini, sudah melewati hari-hari yang tidak selalu mudah dengan begitu kuat. Kalau suatu saat kamu merasa lelah, ingatlah bahwa kamu tidak pernah sendirian. Aku akan selalu ada di sini untuk mendengarkan ceritamu, menemani langkahmu, dan merayakan setiap pencapaian kecil maupun besarmu.
+                    </p>
+                    <p>
+                        Semoga tahun ini membawa lebih banyak tawa yang lepas, tidur yang nyenyak, mimpi yang perlahan jadi nyata, dan ketenangan di dalam hatimu. Tetaplah menjadi versi terbaik dari dirimu sendiri.
+                    </p>
+                    <div class="pt-4 border-t border-blush-100 flex items-center justify-between">
+                        <span class="font-serif italic text-rosegold text-lg">Selalu untukmu, dengan hangat.</span>
+                        <i data-lucide="feather" class="w-5 h-5 text-blush-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ALBUM KENANGAN (GALERI POLAROID + LIGHTBOX) -->
+    <section id="kenangan" class="py-20 sm:py-28 px-4 sm:px-6 bg-blush-50/70">
+        <div class="max-w-5xl mx-auto">
+            <!-- Grid Polaroid (Hanya Foto Tanpa Judul & Teks Tambahan) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 reveal">
+                <!-- Item galeri akan di-render oleh JavaScript agar bersih & mudah diedit -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOTO & PANDUAN HAMPERS (Menggantikan Bagian Voucher) -->
+    <section id="hampers" class="py-20 sm:py-28 px-4 sm:px-6 bg-cream-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <span class="text-xs font-semibold tracking-widest uppercase text-rosegold">Kado Langsung Untukmu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal-soft mt-2">Foto & Panduan Hampers</h2>
+                <p class="text-charcoal-muted text-sm sm:text-base mt-3 max-w-lg mx-auto">
+                    Kotak kecil berisi hal-hal hangat yang kupilih khusus untuk menemani waktu santaimu. Ikuti panduan singkat di bawah ini untuk menikmatinya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center reveal">
+                <!-- Kolom Kiri: Slot Foto Utama Hampers -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-xl shadow-blush-200/50 border border-blush-200/80 relative">
+                        <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-blush-100 relative group">
+                            <!-- 
+                                GANTI URL FOTO HAMPERS DI BAWAH INI:
+                                Ubah atribut src="..." dengan link foto hampers aslimu.
+                            -->
+                            <img 
+                                src="https://placehold.co/600x750/faece9/b76e79?text=Foto+Hampers+Spesial" 
+                                alt="Foto Hampers Ulang Tahun"
+                                onerror="this.src='https://placehold.co/600x750/faece9/b76e79?text=Foto+Hampers+Spesial'"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            >
+                            <div class="absolute bottom-3 left-3 right-3 bg-white/85 backdrop-blur-sm rounded-xl px-4 py-2.5 border border-blush-100 shadow-sm text-center">
+                                <p class="font-serif italic text-rosegold-dark text-sm">Dibungkus khusus dengan penuh sayang</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Panduan Langkah demi Langkah Menikmati Hampers -->
+                <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+                    <!-- Langkah 1 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-200/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4 sm:gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-blush-100 text-rosegold flex items-center justify-center relative">
+                            <i data-lucide="package-open" class="w-6 h-6"></i>
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rosegold text-white text-[10px] font-bold flex items-center justify-center shadow-sm">1</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Unboxing & Buka Pita</h3>
+                            <p class="text-sm text-charcoal-muted font-light leading-relaxed">
+                                Tarik pita perlahan di tempat yang nyaman dan tenang. Luangkan waktumu sejenak untuk melihat setiap detail kecil di dalamnya.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 2 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-200/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4 sm:gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-blush-100 text-rosegold flex items-center justify-center relative">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rosegold text-white text-[10px] font-bold flex items-center justify-center shadow-sm">2</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Nyalakan Lilin Aromaterapi</h3>
+                            <p class="text-sm text-charcoal-muted font-light leading-relaxed">
+                                Biarkan aroma lembutnya memenuhi ruangan untuk menciptakan suasana hangat dan meredakan lelah setelah seharian beraktivitas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 3 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-200/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4 sm:gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-blush-100 text-rosegold flex items-center justify-center relative">
+                            <i data-lucide="coffee" class="w-6 h-6"></i>
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rosegold text-white text-[10px] font-bold flex items-center justify-center shadow-sm">3</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Seduh Teh atau Kopi Favorit</h3>
+                            <p class="text-sm text-charcoal-muted font-light leading-relaxed">
+                                Seduh minuman kesukaanmu dengan air hangat. Ambil napas dalam-dalam, nikmati uap hangatnya, dan biarkan pikiranmu lebih rileks.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Langkah 4 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-200/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4 sm:gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-rosegold text-white flex items-center justify-center relative">
+                            <i data-lucide="book-heart" class="w-6 h-6"></i>
+                            <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-charcoal-soft text-white text-[10px] font-bold flex items-center justify-center shadow-sm">4</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Nikmati Camilan & Baca Kartu Ucapan</h3>
+                            <p class="text-sm text-charcoal-muted font-light leading-relaxed">
+                                Sambil menikmati camilan manis yang ada di dalam kotak, baca kartu ucapan fisik yang terselip di sana. Semoga membuatmu tersenyum!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PENUTUP -->
+    <section id="penutup" class="py-24 sm:py-32 px-4 sm:px-6 bg-gradient-to-b from-cream-50 to-blush-100/80 text-center relative overflow-hidden">
+        <div class="max-w-2xl mx-auto reveal relative z-10">
+            <div class="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center text-rosegold shadow-md shadow-blush-200/50 mb-6">
+                <i data-lucide="heart" class="w-6 h-6 fill-blush-200"></i>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-5xl text-charcoal-soft mb-6 leading-tight">
+                Selamat Bertambah Usia
+            </h2>
+
+            <p class="text-charcoal-muted text-base sm:text-lg leading-relaxed mb-10 font-light">
+                Sekali lagi, selamat ulang tahun. Semoga semua doa baikmu menemukan jalannya, dan semoga kita bisa terus merayakan banyak ulang tahun lainnya bersama-sama.
+            </p>
+
+            <!-- Tanda Tangan Pengirim -->
+            <div class="mb-12">
+                <p class="text-xs uppercase tracking-widest text-charcoal-muted mb-1">Dengan penuh sayang dari pasanganmu,</p>
+                <p class="font-serif italic text-2xl sm:text-3xl text-rosegold-dark">Demmy Giezella Ega Ramadhan</p>
+            </div>
+
+            <!-- Tombol Aksi Penutup -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="fireConfetti()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-rosegold text-white px-7 py-3.5 rounded-full font-medium text-sm shadow-lg shadow-rosegold/25 hover:bg-rosegold-dark hover:-translate-y-0.5 transition-all">
+                    <i data-lucide="party-popper" class="w-4 h-4"></i>
+                    <span>Putar Ulang Konfeti</span>
+                </button>
+                <a href="#hero" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-charcoal-soft border border-blush-200 px-7 py-3.5 rounded-full font-medium text-sm hover:bg-blush-50 transition-all">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    <span>Kembali ke Atas</span>
+                </a>
+            </div>
+        </div>
+        
+        <footer class="mt-20 text-xs text-charcoal-muted/70">
+            Made with love by Demmy Giezella Ega Ramadhan - 22 Desember 2026
+        </footer>
+    </section>
+
+    <!-- LIGHTBOX / MODAL FOTO KENANGAN (Hanya Foto Tanpa Teks) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-soft/75 backdrop-blur-sm opacity-0 invisible" onclick="closeLightbox(event)">
+        <div id="lightbox-content" class="bg-white rounded-3xl max-w-2xl w-full p-2.5 sm:p-3 shadow-2xl border border-blush-200 transform scale-95 relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal-soft hover:bg-blush-100 hover:text-rosegold-dark transition-colors shadow-lg border border-blush-100" aria-label="Tutup">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="lightbox-image-container" class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-blush-100 flex items-center justify-center">
+                <!-- Foto ukuran besar dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Data Album Kenangan (Hanya URL Foto — silakan ganti src dengan link foto aslimu)
+        const memories = [
+            {
+                id: 1,
+                src: "p1.jpg",
+                rotation: "-rotate-2"
+            },
+            {
+                id: 2,
+                src: "p2.jpg",
+                rotation: "rotate-2"
+            },
+            {
+                id: 3,
+                src: "p3.jpg",
+                rotation: "-rotate-1"
+            },
+            {
+                id: 4,
+                src: "p4.jpg",
+                rotation: "rotate-1"
+            },
+            {
+                id: 5,
+                src: "p5.jpg",
+                rotation: "-rotate-2"
+            },
+            {
+                id: 6,
+                src: "p6.jpg",
+                rotation: "rotate-2"
+            }
+        ];
+
+        // Render Galeri Polaroid (Hanya Foto Saja Tanpa Title/Tanggal/Caption)
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = memories.map(item => `
+                <div onclick="openLightbox(${item.id})" class="polaroid-card cursor-pointer bg-white p-2.5 sm:p-3 rounded-2xl shadow-md shadow-blush-200/50 border border-blush-100 ${item.rotation}">
+                    <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-blush-100">
+                        <img 
+                            src="${item.src}" 
+                            alt="Kenangan ${item.id}" 
+                            onerror="this.src='https://placehold.co/800x600/faece9/b76e79?text=Foto+Kenangan+${item.id}'"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                        >
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Lightbox Functions (Hanya Menampilkan Foto)
+        function openLightbox(id) {
+            const item = memories.find(m => m.id === id);
+            if (!item) return;
+
+            document.getElementById('lightbox-image-container').innerHTML = `
+                <img 
+                    src="${item.src}" 
+                    alt="Kenangan ${item.id}" 
+                    onerror="this.src='https://placehold.co/800x600/faece9/b76e79?text=Foto+Kenangan+${item.id}'"
+                    class="w-full h-full object-cover"
+                >
+            `;
+
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            modal.classList.remove('opacity-0', 'invisible');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            const content = document.getElementById('lightbox-content');
+            modal.classList.add('opacity-0', 'invisible');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+        }
+
+        // Efek Konfeti Pastel Romantis
+        function fireConfetti() {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: 90,
+                spread: 75,
+                origin: { y: 0.65 },
+                colors: ['#b76e79', '#ecbab0', '#f5d8d2', '#d49a9f', '#fffdfa']
+            });
+        }
+
+        // Buat Floating Hearts & Sparkles di Hero
+        function createFloatingElements() {
+            const container = document.getElementById('floating-container');
+            const symbols = ['♥', '✦', '♡', '·'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item text-rosegold/40 select-none';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (Math.random() * 16 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // Scroll Reveal Observer
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            createFloatingElements();
+            initScrollReveal();
+            lucide.createIcons();
+
+            // Konfeti sambutan lembut setelah jeda singkat
+            setTimeout(fireConfetti, 800);
+        });
+    </script>
+</body>
+</html>
