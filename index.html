@@ -151,9 +151,46 @@
         #lightbox-content {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        /* Animasi Bunga Bermekaran Saat Awal Membuka Website */
+        #bloom-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            overflow: hidden;
+        }
+
+        @keyframes bloomEffect {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-35deg);
+                opacity: 0;
+            }
+            25% {
+                opacity: 0.96;
+            }
+            68% {
+                transform: translate(-50%, -50%) scale(1.25) rotate(12deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.6) rotate(38deg);
+                opacity: 0;
+            }
+        }
+
+        .bloom-flower {
+            position: absolute;
+            transform: translate(-50%, -50%) scale(0);
+            animation: bloomEffect 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            filter: drop-shadow(0 8px 18px rgba(183, 110, 121, 0.22));
+        }
     </style>
 </head>
 <body class="bg-cream-50 text-charcoal-soft font-sans antialiased selection:bg-blush-200 selection:text-charcoal-soft overflow-x-hidden">
+
+    <!-- Container Efek Bunga Bermekaran -->
+    <div id="bloom-overlay"></div>
 
     <!-- 1. HERO / UCAPAN SELAMAT ULANG TAHUN (Layar Penuh Tanpa Header/Navbar) -->
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-blush-100 via-cream-100 to-cream-50 px-4 py-16">
@@ -176,7 +213,7 @@
             </h1>
 
             <p class="text-base sm:text-lg text-charcoal-muted max-w-xl mx-auto leading-relaxed mb-10 font-light">
-                Haii Nadhinnn, ini adalah ucapan yang bisa ku berikan kepada mu. Klik tombol dibawah untuk melanjutkan membaca.
+                Haii Nadhinnn, ini adalah birthday gift yang bisa ku berikan kepada mu. Klik tombol dibawah untuk melanjutkan membaca.
             </p>
 
             <a href="#ungkapan" class="group inline-flex items-center gap-2.5 bg-gradient-to-r from-rosegold to-blush-400 text-white px-8 py-4 rounded-full font-medium text-sm sm:text-base shadow-lg shadow-rosegold/25 hover:shadow-xl hover:shadow-rosegold/35 hover:-translate-y-0.5 transition-all duration-300">
@@ -207,16 +244,22 @@
                         Hai Nadhinn,
                     </p>
                     <p>
-                        Di usia yang baru ini, aku cuma ingin mengingatkan hal sederhana yang mungkin kadang lupa kuucapkan: <strong class="font-medium text-charcoal-soft">kamu itu sangat berharga</strong>. Bukan hanya karena senyummu yang selalu berhasil meredakan hariku yang melelahkan, tapi juga karena hatimu yang tulus dan caramu memperlakukan orang-orang di sekitarmu dengan begitu lembut.
+                        Happy Birthday to you Deasella Nadhin Vicha Astria Natasa, ga kerasa ya umurmu udah 16 tahun. Semoga dengan bertambahnya umurmu ini membuatmu bisa menggapai beberapa mimpi dan membahagiakan orang tuaa. Kamu itu berharga sekali bagiku nadd, aku sekarang jarang kesepian karna ada kamu. Semoga kita bisa bersama sampai akhir nanti yaaaaaaaaaa. Terimakasih udah bertahan dari beberapa cobaan yang diberikan, aku tau kamu suka gamood sama baperan, tapi kamu hebat ga runtuh. Aku juga mintaa maaff kalo ada beberapa kesalahanku baik sengaja atau ngga sengaja.
                     </p>
                     <p>
-                        Terima kasih sudah bertahan sejauh ini, sudah melewati hari-hari yang tidak selalu mudah dengan begitu kuat. Kalau suatu saat kamu merasa lelah, ingatlah bahwa kamu tidak pernah sendirian. Aku akan selalu ada di sini untuk mendengarkan ceritamu, menemani langkahmu, dan merayakan setiap pencapaian kecil maupun besarmu.
+                        Oiyaa Nadhinn, aku pingin ngungkapin keluh kesahku yang paling sering ku alami padamu selama kita bersama. Nadd, aku tau kamu orangnya sangat excited, extrovert, ceria dan gampang gonta ganti mood. Sedangkan aku yang pendiam, gonta ganti mood dan pemarah. Aku mau ngungkapin yang aku pendem selama ini, tapi nyari waktu yang pas dan mungkin saat ulangtahunmu ini adalah saat yang pas untuk ngungkapinnya. Nadd, aku ini tipe orang yang cemburuan aku paling males dan muak kalo nadhin asik sama cowok lain, cerita tentang cowok lain, bahkan cerita tentang beberapa kenangan saat kamu masih sama mantan-mantanmu. Aku kadang merasa Why?? Kenapa Nadhin membahas ini padahal ngga terlalu penting buat hubungan kita, kita udah berlalu bersama, lupakan masalalu kenapa seringkali masih dibahas. Aku aslinya orang penyabar tapi kaya kecewa kalau tau yang kaya gitu, karena aku merasa kalo Nadhin mungkin masih ada rasa/kenangan dengan masalalunya sampai perlu diceritakan ke aku. Aku lebih milih sabar dan dengerin seluruh ceritamu walau aslinya muak kalau pembahasnya seperti itu. Kenapa sih Nadhin kaya selalu suka banget bahas orang lain terutama cowok baik itu temen sendiri, mantan, atau orang lain. Buat Nadhin mungkin ga masalah kalau bahas kaya gitu di depanku nad, tapi aku ngerasa cemburu kalo kamu bahas gitu. Aku kalo udah galau bukannya ga cinta, tapi kecewa nadd. Mungkinkah Nadhin ada ketertarikan sama orang lain kan aku juga gatau.
                     </p>
                     <p>
-                        Semoga tahun ini membawa lebih banyak tawa yang lepas, tidur yang nyenyak, mimpi yang perlahan jadi nyata, dan ketenangan di dalam hatimu. Tetaplah menjadi versi terbaik dari dirimu sendiri.
+                        Kamu mungkin merasa kalau kamu kaya ngemis-ngemis perhatian ke aku tapi tanggapanku kaya biasa aja atau cuek, padahal aslinya ngga gituu. Aku orangnya ini emang ngga suka excited, lebih suka kalau to the point karna aku orangnya ga suka ribet, rempong, ga suka terlalu alay dan yang lain. Aku lebih ke memikirkan risiko terlebih dahulu daripada asal omong apapun, aku orangnya selalu perhatian tapi tidak terlalu kelihatan. Aku sering memendam perasaan yang sakit sampai menyentuh hati atau mental karna beberapa hal yang mungkin kamu lakukan yang terlihat seperti sepele padahal itu bisa jadi awalnya aku cemburu atau mungkin sedikit menghindar ke kamu. Kadang juga kalau mau melepas persaan itu aku suka membuat kata-kata catatan tetapi bermakna untuk mensarkas ke kamu (menyindir). Semoga dengan apa yang ku sampaikan ini bisa diterima oleh kamu dan kamu bisa memahaminya. Walaupun aslinya tidak cuma masalah diatas yang membuatku kit heart, tapi itu masalah yang sering ku alami dan membuatku kit heart. Itu aja nadd yang mau ku sampaikannn maaf yaa kalo sering bikin kamu ga mood dan kesel.
+                    </p>
+                    <p>
+                        Mungkin kamu membaca pesan ini saat aku sudah berangkat ke Jogja. Btw aku memikirkan konsep birthday giftmu hampir dari 1 bulan yang lalu. Aku cuma bisa membelikanmu kado dari online shop dan membuatkanmu website ini, beberapa hari aku begadang untuk memikirkan konsepnya. Maaf yaa aku cuma bisa ngasih apa adanya dan mungkin ga sesuai kemauanmu, bisa diterima ya Naddd kadonyaa. Happy Birthday Nadhinn, we can be forever. Im very proud of you🤍🤍
+                    </p>
+                    <p>
+                        Oiya satu lagii, maafff kalo ada beberapa kata atau kalimat yang bikin bingunggg, soalnya aku nulis ini di malam hariiii. Udahh yaaa Babayyyyy Nadhinnnn LOVEEE YOUUU
                     </p>
                     <div class="pt-4 border-t border-blush-100 flex items-center justify-between">
-                        <span class="font-serif italic text-rosegold text-lg">Selalu untukmu, dengan hangat.</span>
+                        <span class="font-serif italic text-rosegold text-lg">We Can Be Forever</span>
                         <i data-lucide="feather" class="w-5 h-5 text-blush-300"></i>
                     </div>
                 </div>
@@ -239,9 +282,9 @@
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-14 reveal">
                 <span class="text-xs font-semibold tracking-widest uppercase text-rosegold">Kado Langsung Untukmu</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal-soft mt-2">Foto & Panduan Hampers</h2>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal-soft mt-2">Foto & Petunjuk Kado</h2>
                 <p class="text-charcoal-muted text-sm sm:text-base mt-3 max-w-lg mx-auto">
-                    Kotak kecil berisi hal-hal hangat yang kupilih khusus untuk menemani waktu santaimu. Ikuti panduan singkat di bawah ini untuk menikmatinya.
+                    Kotak ini berisi hal-hal hangat yang kupilih khusus untukmu.
                 </p>
             </div>
 
@@ -255,13 +298,13 @@
                                 Ubah atribut src="..." dengan link foto hampers aslimu.
                             -->
                             <img 
-                                src="https://placehold.co/600x750/faece9/b76e79?text=Foto+Hampers+Spesial" 
+                                src="random.jpg" 
                                 alt="Foto Hampers Ulang Tahun"
-                                onerror="this.src='https://placehold.co/600x750/faece9/b76e79?text=Foto+Hampers+Spesial'"
+                                onerror="this.src='random.jpg'"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             >
                             <div class="absolute bottom-3 left-3 right-3 bg-white/85 backdrop-blur-sm rounded-xl px-4 py-2.5 border border-blush-100 shadow-sm text-center">
-                                <p class="font-serif italic text-rosegold-dark text-sm">Dibungkus khusus dengan penuh sayang</p>
+                                <p class="font-serif italic text-rosegold-dark text-sm">Harap diterima yaa walau isinya ga seberapa luvvv</p>
                             </div>
                         </div>
                     </div>
@@ -276,9 +319,9 @@
                             <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rosegold text-white text-[10px] font-bold flex items-center justify-center shadow-sm">1</span>
                         </div>
                         <div>
-                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Unboxing & Buka Pita</h3>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Jam Tangan</h3>
                             <p class="text-sm text-charcoal-muted font-light leading-relaxed">
-                                Tarik pita perlahan di tempat yang nyaman dan tenang. Luangkan waktumu sejenak untuk melihat setiap detail kecil di dalamnya.
+                                Aku gatau bakal berguna apa nggaa buattt Nadhinn, semoga aja berguna biar Nadhin selalu ingat waktu dan tepat waktu
                             </p>
                         </div>
                     </div>
@@ -290,9 +333,9 @@
                             <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rosegold text-white text-[10px] font-bold flex items-center justify-center shadow-sm">2</span>
                         </div>
                         <div>
-                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Nyalakan Lilin Aromaterapi</h3>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Parfum</h3>
                             <p class="text-sm text-charcoal-muted font-light leading-relaxed">
-                                Biarkan aroma lembutnya memenuhi ruangan untuk menciptakan suasana hangat dan meredakan lelah setelah seharian beraktivitas.
+                                Biar Nadhin selalu wangii
                             </p>
                         </div>
                     </div>
@@ -304,9 +347,9 @@
                             <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rosegold text-white text-[10px] font-bold flex items-center justify-center shadow-sm">3</span>
                         </div>
                         <div>
-                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Seduh Teh atau Kopi Favorit</h3>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Dompet</h3>
                             <p class="text-sm text-charcoal-muted font-light leading-relaxed">
-                                Seduh minuman kesukaanmu dengan air hangat. Ambil napas dalam-dalam, nikmati uap hangatnya, dan biarkan pikiranmu lebih rileks.
+                                Ini dompet bisa buat simpen uangg biar ga hilang, gatau sama nadhin mau dipake apa nggaa.
                             </p>
                         </div>
                     </div>
@@ -318,9 +361,9 @@
                             <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-charcoal-soft text-white text-[10px] font-bold flex items-center justify-center shadow-sm">4</span>
                         </div>
                         <div>
-                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Nikmati Camilan & Baca Kartu Ucapan</h3>
+                            <h3 class="font-serif text-lg sm:text-xl text-charcoal-soft font-medium mb-1">Tas</h3>
                             <p class="text-sm text-charcoal-muted font-light leading-relaxed">
-                                Sambil menikmati camilan manis yang ada di dalam kotak, baca kartu ucapan fisik yang terselip di sana. Semoga membuatmu tersenyum!
+                                Dan tas ini aku juga gatau bakal dipake apa ngga sama Nadhinnn, semoga aja berguna ntah buat simpen makeup atau apapun.
                             </p>
                         </div>
                     </div>
@@ -337,11 +380,11 @@
             </div>
 
             <h2 class="font-serif text-3xl sm:text-5xl text-charcoal-soft mb-6 leading-tight">
-                Selamat Bertambah Usia
+                Selamat Ulang Tahun Ke-16 Tahun
             </h2>
 
             <p class="text-charcoal-muted text-base sm:text-lg leading-relaxed mb-10 font-light">
-                Sekali lagi, selamat ulang tahun. Semoga semua doa baikmu menemukan jalannya, dan semoga kita bisa terus merayakan banyak ulang tahun lainnya bersama-sama.
+                Sekali lagi, maafff yaaa gabisa ngasih yang mewah mewah atau yang diinginkan nadhinn, hargai effortku ya naddd. Walau kadonya beli di online shop, aku bingung aslinya mau nitip belikan kado ke Alifna tapi mikir mikir lagiii dan jadinya beli ini dehh.
             </p>
 
             <!-- Tanda Tangan Pengirim -->
@@ -352,7 +395,7 @@
 
             <!-- Tombol Aksi Penutup -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button onclick="fireConfetti()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-rosegold text-white px-7 py-3.5 rounded-full font-medium text-sm shadow-lg shadow-rosegold/25 hover:bg-rosegold-dark hover:-translate-y-0.5 transition-all">
+                <button onclick="fireConfetti(); triggerBloomingFlowers();" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-rosegold text-white px-7 py-3.5 rounded-full font-medium text-sm shadow-lg shadow-rosegold/25 hover:bg-rosegold-dark hover:-translate-y-0.5 transition-all">
                     <i data-lucide="party-popper" class="w-4 h-4"></i>
                     <span>Putar Ulang Konfeti</span>
                 </button>
@@ -364,7 +407,7 @@
         </div>
         
         <footer class="mt-20 text-xs text-charcoal-muted/70">
-            Made with love by Demmy Giezella Ega Ramadhan - 22 Desember 2026
+            Made with love by Demmy Giezella Ega Ramadhan - 26 Desember 2026
         </footer>
     </section>
 
@@ -474,6 +517,60 @@
             });
         }
 
+        // Efek Animasi Bunga Bermekaran Memenuhi Layar (SVG Pastel)
+        function triggerBloomingFlowers() {
+            const overlay = document.getElementById('bloom-overlay');
+            if (!overlay) return;
+
+            const petalColors = ['#f5d8d2', '#ecbab0', '#d49a9f', '#df9486', '#fffdfa', '#faece9'];
+            const totalFlowers = 42;
+            const cols = 7;
+            const rows = 6;
+
+            for (let i = 0; i < totalFlowers; i++) {
+                const col = i % cols;
+                const row = Math.floor(i / cols);
+
+                // Sebar merata dalam grid dengan sedikit variasi acak agar alami dan memenuhi layar
+                const baseLeft = (col + 0.5) * (100 / cols);
+                const baseTop = (row + 0.5) * (100 / rows);
+                const left = baseLeft + (Math.random() * 14 - 7);
+                const top = baseTop + (Math.random() * 14 - 7);
+
+                // Ukuran bervariasi besar agar menutupi layar saat mekar
+                const size = Math.floor(Math.random() * 90) + 115; // 115px - 205px
+                const delay = Math.floor(Math.random() * 750);
+
+                const flower = document.createElement('div');
+                flower.className = 'bloom-flower';
+                flower.style.top = `${top}%`;
+                flower.style.left = `${left}%`;
+                flower.style.width = `${size}px`;
+                flower.style.height = `${size}px`;
+                flower.style.animationDelay = `${delay}ms`;
+
+                const color = petalColors[i % petalColors.length];
+                const centerColor = i % 2 === 0 ? '#f7e3a8' : '#b76e79';
+                flower.innerHTML = `
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <g fill="${color}" opacity="0.94">
+                            <ellipse cx="50" cy="22" rx="16" ry="25" transform="rotate(0 50 50)"/>
+                            <ellipse cx="50" cy="22" rx="16" ry="25" transform="rotate(60 50 50)"/>
+                            <ellipse cx="50" cy="22" rx="16" ry="25" transform="rotate(120 50 50)"/>
+                            <ellipse cx="50" cy="22" rx="16" ry="25" transform="rotate(180 50 50)"/>
+                            <ellipse cx="50" cy="22" rx="16" ry="25" transform="rotate(240 50 50)"/>
+                            <ellipse cx="50" cy="22" rx="16" ry="25" transform="rotate(300 50 50)"/>
+                        </g>
+                        <circle cx="50" cy="50" r="12" fill="${centerColor}" opacity="0.9"/>
+                    </svg>
+                `;
+                overlay.appendChild(flower);
+
+                // Bersihkan elemen setelah animasi selesai agar ringan
+                setTimeout(() => flower.remove(), 4200 + delay);
+            }
+        }
+
         // Buat Floating Hearts & Sparkles di Hero
         function createFloatingElements() {
             const container = document.getElementById('floating-container');
@@ -512,8 +609,11 @@
             initScrollReveal();
             lucide.createIcons();
 
-            // Konfeti sambutan lembut setelah jeda singkat
-            setTimeout(fireConfetti, 800);
+            // Bunga bermekaran & konfeti sambutan bersamaan setelah jeda singkat
+            setTimeout(() => {
+                triggerBloomingFlowers();
+                fireConfetti();
+            }, 600);
         });
     </script>
 </body>
